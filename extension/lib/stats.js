@@ -14,7 +14,8 @@
   const HAS_SEGMENTER = typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function';
   const DEFAULT_READING_WPM = 238; // average silent reading speed for adult non-fiction
   const DEFAULT_SPEAKING_WPM = 150; // comfortable presentation pace
-  const HYPHENS = new Set(['-', '‐', '‑']);
+  const HYPHENS = new Set(['-', '\u2010', '\u2011']);
+  const LONG_SENTENCE_WORDS = 25; // a common plain-language guideline
 
   // prettier-ignore
   const STOPWORDS_EN = new Set([
@@ -263,8 +264,11 @@
     const chars = characters(source);
     const sentenceList = sentences(source, opts.lang);
     const script = detectScript(source);
+    const unique = new Set(wordList.map(normalizeWord));
+    const longSentences = sentenceList.filter((s) => words(s, opts.lang).length > LONG_SENTENCE_WORDS).length;
     return {
       words: wordList.length,
+      uniqueWords: unique.size,
       characters: chars.withSpaces,
       charactersNoSpaces: chars.withoutSpaces,
       sentences: sentenceList.length,
@@ -274,6 +278,7 @@
       readingWpm: opts.readingWpm,
       speakingWpm: opts.speakingWpm,
       averageSentenceWords: sentenceList.length ? Math.round((wordList.length / sentenceList.length) * 10) / 10 : 0,
+      longSentences,
       script,
       flesch: fleschReadingEase(wordList, sentenceList.length, script, opts.lang),
       keywords: keywordDensity(wordList, opts.keywords)
@@ -283,6 +288,7 @@
   return {
     DEFAULT_READING_WPM,
     DEFAULT_SPEAKING_WPM,
+    LONG_SENTENCE_WORDS,
     words,
     graphemes,
     characters,

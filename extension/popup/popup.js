@@ -91,6 +91,7 @@
     $('paste-box').hidden = state.mode !== 'paste';
 
     $('words').textContent = R.formatNumber(report.words);
+    $('unique').textContent = report.words ? `· ${R.formatNumber(report.uniqueWords)} unique` : '';
     $('reading').textContent = W.formatDuration(report.readingSeconds);
     $('speaking').textContent = W.formatDuration(report.speakingSeconds);
     $('characters').textContent = R.formatNumber(report.characters);
@@ -109,6 +110,9 @@
     }
     $('script').textContent = R.SCRIPT_LABELS[report.script];
     $('avg-sentence').textContent = `${report.averageSentenceWords} words per sentence`;
+    const long = $('long-sentences');
+    long.textContent = `${report.longSentences} long sentence${report.longSentences === 1 ? '' : 's'}`;
+    long.title = `Sentences with more than ${W.LONG_SENTENCE_WORDS} words`;
 
     const body = $('keywords');
     const top = report.keywords.length ? report.keywords[0].count : 1;

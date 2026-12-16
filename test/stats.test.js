@@ -149,3 +149,18 @@ test('analyze puts it all together', () => {
   assert.equal(r.script, 'latin');
   assert.ok(r.keywords.length > 0);
 });
+
+test('unique words ignore case and possessive endings', () => {
+  const r = W.analyze("The editor's edit. The Editor edits; the editor EDITS.");
+  assert.equal(r.words, 9);
+  assert.equal(r.uniqueWords, 4); // the, editor, edit, edits
+});
+
+test('long sentences are those over 25 words', () => {
+  const long = Array.from({ length: 26 }, (_, i) => `Word${i}`).join(' ') + '.';
+  const exact = Array.from({ length: 25 }, (_, i) => `Term${i}`).join(' ') + '.';
+  const r = W.analyze(`${long} ${exact} Short one.`);
+  assert.equal(r.sentences, 3);
+  assert.equal(r.longSentences, 1);
+  assert.equal(W.LONG_SENTENCE_WORDS, 25);
+});

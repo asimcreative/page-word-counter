@@ -32,6 +32,8 @@ test('formatReport lists every figure, the Flesch estimate and keywords', () => 
   assert.ok(lines.includes(`Words: ${report.words}`));
   assert.ok(lines.includes('Sentences: 3'));
   assert.ok(lines.includes('Paragraphs: 1'));
+  assert.ok(lines.includes('Unique words: 11'));
+  assert.ok(lines.includes('Long sentences (over 25 words): 0'));
   assert.ok(lines.includes(`Reading time: ${W.formatDuration(report.readingSeconds)} (at 200 wpm)`));
   assert.ok(lines.some((l) => /^Flesch reading ease \(estimate\): -?\d+(\.\d)? - [A-Z]/.test(l)));
   assert.ok(lines.includes('Top 9 keywords (stop words excluded):'));

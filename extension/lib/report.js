@@ -62,11 +62,13 @@
     lines.push(`Script: ${SCRIPT_LABELS[report.script] || report.script}`);
     lines.push('');
     lines.push(`Words: ${formatNumber(report.words)}`);
+    lines.push(`Unique words: ${formatNumber(report.uniqueWords)}`);
     lines.push(`Characters: ${formatNumber(report.characters)}`);
     lines.push(`Characters without spaces: ${formatNumber(report.charactersNoSpaces)}`);
     lines.push(`Sentences: ${formatNumber(report.sentences)}`);
     lines.push(`Paragraphs: ${formatNumber(report.paragraphs)}`);
     lines.push(`Average sentence length: ${report.averageSentenceWords} words`);
+    lines.push(`Long sentences (over ${W.LONG_SENTENCE_WORDS} words): ${formatNumber(report.longSentences)}`);
     lines.push(`Reading time: ${W.formatDuration(report.readingSeconds)} (at ${report.readingWpm} wpm)`);
     lines.push(`Speaking time: ${W.formatDuration(report.speakingSeconds)} (at ${report.speakingWpm} wpm)`);
     lines.push(
