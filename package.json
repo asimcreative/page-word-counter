@@ -1,0 +1,35 @@
+{
+  "name": "page-word-counter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome, Edge and Brave extension that counts words, characters, sentences and paragraphs, estimates reading and speaking time, keyword density and Flesch reading ease for a selection or the main article. English and Urdu.",
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "word-counter",
+    "character-count",
+    "reading-time",
+    "keyword-density",
+    "readability",
+    "urdu"
+  ],
+  "homepage": "https://github.com/asimcreative/page-word-counter#readme",
+  "bugs": {
+    "url": "https://github.com/asimcreative/page-word-counter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asimcreative/page-word-counter.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  }
+}
