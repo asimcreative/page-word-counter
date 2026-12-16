@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Word Counter</title>
+    <script src="../ui/theme.js"></script>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img class="logo" src="../icons/icon-32.png" width="24" height="24" alt="" />
+      <h1>Page Word Counter</h1>
+      <button id="theme" class="icon-btn" type="button" title="Theme: system" aria-label="Theme: system">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="segmented" role="radiogroup" aria-label="What to count">
+      <label><input type="radio" name="mode" value="selection" /><span>Selection</span></label>
+      <label><input type="radio" name="mode" value="page" /><span>Page</span></label>
+      <label><input type="radio" name="mode" value="paste" /><span>Paste text</span></label>
+    </div>
+    <p id="source" class="source" aria-live="polite">Reading the page…</p>
+
+    <div id="paste-box" class="paste" hidden>
+      <label for="paste" class="sr-only">Text to count</label>
+      <textarea id="paste" rows="5" dir="auto" placeholder="Paste or type text here. English and Urdu are both supported."></textarea>
+    </div>
+
+    <main id="results" class="results" aria-label="Results">
+      <section class="hero">
+        <div class="hero-main">
+          <span class="hero-value" id="words">0</span>
+          <span class="hero-label">words</span>
+        </div>
+        <dl class="hero-times">
+          <div><dt>Reading</dt><dd id="reading">0 sec</dd></div>
+          <div><dt>Speaking</dt><dd id="speaking">0 sec</dd></div>
+        </dl>
+      </section>
+
+      <dl class="grid">
+        <div class="stat"><dt>Characters</dt><dd id="characters">0</dd></div>
+        <div class="stat"><dt>No spaces</dt><dd id="characters-no-spaces">0</dd></div>
+        <div class="stat"><dt>Sentences</dt><dd id="sentences">0</dd></div>
+        <div class="stat"><dt>Paragraphs</dt><dd id="paragraphs">0</dd></div>
+      </dl>
+
+      <section class="card readability" aria-labelledby="readability-title">
+        <div class="card-head">
+          <h2 id="readability-title">Readability</h2>
+          <span class="chip" title="The Flesch formula estimates syllables with a heuristic. Treat the score as a rough guide.">Estimate</span>
+        </div>
+        <div class="flesch">
+          <span id="flesch-score" class="flesch-score">–</span>
+          <div class="flesch-text">
+            <span id="flesch-label" class="flesch-label">Flesch reading ease</span>
+            <div class="meter" aria-hidden="true"><span id="flesch-bar"></span></div>
+          </div>
+        </div>
+        <p class="meta"><span id="script"></span> · <span id="avg-sentence"></span></p>
+      </section>
+
+      <section class="card" aria-labelledby="keywords-title">
+        <div class="card-head">
+          <h2 id="keywords-title">Top keywords</h2>
+          <span class="muted small">stop words excluded</span>
+        </div>
+        <table class="keywords">
+          <thead>
+            <tr><th scope="col">Word</th><th scope="col" class="num">Count</th><th scope="col" class="num">Density</th></tr>
+          </thead>
+          <tbody id="keywords"></tbody>
+        </table>
+        <p id="no-keywords" class="muted small" hidden>No keywords yet.</p>
+      </section>
+    </main>
+
+    <div class="actions">
+      <button id="copy" class="btn btn-primary" type="button">Copy report</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <details class="settings">
+      <summary>Reading speed</summary>
+      <div class="settings-body">
+        <label for="reading-wpm">Reading <input id="reading-wpm" type="number" min="50" max="1000" step="1" inputmode="numeric" /> words per minute</label>
+        <label for="speaking-wpm">Speaking <input id="speaking-wpm" type="number" min="50" max="400" step="1" inputmode="numeric" /> words per minute</label>
+        <button id="reset-wpm" class="link-btn" type="button">Reset to 238 / 150</button>
+      </div>
+    </details>
+
+    <footer class="foot">
+      <span class="credit">Runs locally, sends nothing</span>
+      <span class="credit">Developed by <a href="https://www.asimsaleem.dev" target="_blank" rel="noopener">Asim Saleem</a></span>
+    </footer>
+
+    <script src="../lib/stats.js"></script>
+    <script src="../lib/report.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

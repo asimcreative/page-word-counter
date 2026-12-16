@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Page Word Counter",
+  "short_name": "Word Counter",
+  "version": "1.0.0",
+  "description": "Count words, characters, sentences and paragraphs, with reading time, keyword density and readability. Selection or main article. Urdu too.",
+  "author": "Muhammad Asim Saleem",
+  "homepage_url": "https://github.com/asimcreative/page-word-counter",
+  "minimum_chrome_version": "102",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Page Word Counter",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+U" },
+      "description": "Count words on this page"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
