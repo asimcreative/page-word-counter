@@ -1,6 +1,8 @@
-# Page Word Counter
+# Page Word Counter: word count, reading time and readability extension for Chrome
 
-> Count words, characters, sentences and paragraphs on any page, with reading and speaking time, keyword density and a readability estimate. Works on your selection or finds the main article for you. English and Urdu. Chrome, Edge and Brave.
+Page Word Counter is a free, open-source Chrome extension for writers, editors, students and SEO work that counts the words on any web page or selection and shows reading time, keyword density and a readability estimate, in English and Urdu. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+**Install:** `git clone https://github.com/asimcreative/page-word-counter.git`, then load the `extension` folder unpacked ([steps below](#install)). It is not on the Chrome Web Store yet.
 
 [![CI](https://github.com/asimcreative/page-word-counter/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/page-word-counter/actions/workflows/ci.yml)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-00a67d)
@@ -11,7 +13,7 @@ Writers, editors, students and SEO folks: click the icon and see how long that a
 
 | Article | Dark mode | Urdu |
 | --- | --- | --- |
-| ![English article](docs/popup-light.png) | ![Selection in dark mode](docs/popup-dark.png) | ![Urdu article](docs/popup-urdu.png) |
+| ![Page Word Counter popup with word, character, sentence and paragraph counts, reading time and keyword density for an English article](docs/popup-light.png) | ![Page Word Counter popup in dark mode counting a text selection](docs/popup-dark.png) | ![Page Word Counter popup counting an Urdu article](docs/popup-urdu.png) |
 
 ## Features
 
@@ -54,6 +56,32 @@ That is all: no host permissions, no storage permission (your reading speeds and
 ## Privacy
 
 Text is counted inside your browser and never leaves it. See [PRIVACY.md](PRIVACY.md).
+
+## FAQ
+
+### How do I count the words on a web page in Chrome?
+
+Click the Page Word Counter icon or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd>. If you selected text, the selection is counted; otherwise the extension finds the main article and leaves out menus, sidebars and footers.
+
+### What data does the extension read, and does it send anything?
+
+It reads the selection or the main text of the current tab, only when you click the icon or press the shortcut. Text is counted inside your browser and never leaves it: no network requests, no analytics and no background worker.
+
+### How do I install it from GitHub?
+
+It is not on the Chrome Web Store yet. Clone or download this repository, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder. Full steps are in [Install](#install).
+
+### Is there a keyboard shortcut?
+
+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> opens the popup and counts the page. Change it at `chrome://extensions/shortcuts`.
+
+### Which browsers are supported?
+
+Chrome, Edge and Brave version 102 or newer (Manifest V3). Firefox and Safari are not supported.
+
+### Does it count Urdu words correctly?
+
+Yes. Words, sentences and characters are counted with the browser's Unicode-aware `Intl.Segmenter`, and `۔` and `؟` end Urdu sentences. The Flesch readability estimate is shown only for English.
 
 ## Development
 
