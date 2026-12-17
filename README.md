@@ -2,6 +2,7 @@
 
 > Count words, characters, sentences and paragraphs on any page, with reading and speaking time, keyword density and a readability estimate. Works on your selection or finds the main article for you. English and Urdu. Chrome, Edge and Brave.
 
+[![CI](https://github.com/asimcreative/page-word-counter/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/page-word-counter/actions/workflows/ci.yml)
 ![Manifest V3](https://img.shields.io/badge/manifest-v3-00a67d)
 ![License: MIT](https://img.shields.io/badge/license-MIT-00a67d)
 ![No tracking](https://img.shields.io/badge/tracking-none-00a67d)
