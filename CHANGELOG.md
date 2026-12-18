@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Reading and speaking times between 1 h 59 min 30 sec and the next full hour showed as "1 h 60 min" (or "2 h 60 min"). Minutes are now rounded before the hours are worked out, so they show as "2 h".
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
