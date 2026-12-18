@@ -153,8 +153,10 @@
       const sec = s % 60;
       return sec ? `${min} min ${sec} sec` : `${min} min`;
     }
-    const h = Math.floor(s / 3600);
-    const min = Math.round((s % 3600) / 60);
+    // Round to whole minutes first, so 1 h 59 min 30 sec becomes "2 h", not "1 h 60 min".
+    const totalMin = Math.round(s / 60);
+    const h = Math.floor(totalMin / 60);
+    const min = totalMin % 60;
     return min ? `${h} h ${min} min` : `${h} h`;
   }
 

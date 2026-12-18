@@ -74,6 +74,9 @@ test('reading and speaking time', () => {
   assert.equal(W.formatDuration(120), '2 min');
   assert.equal(W.formatDuration(200), '3 min 20 sec');
   assert.equal(W.formatDuration(3900), '1 h 5 min');
+  assert.equal(W.formatDuration(7170), '2 h', '1 h 59 min 30 sec rounds up to the next hour');
+  assert.equal(W.formatDuration(3629), '1 h');
+  assert.equal(W.formatDuration(3630), '1 h 1 min');
 });
 
 test('keyword density skips stop words, numbers and single letters', () => {
