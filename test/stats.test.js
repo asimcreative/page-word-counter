@@ -51,6 +51,17 @@ test('sentences: abbreviations and initials do not end a sentence', () => {
   ]);
 });
 
+test('sentences: "no." is an abbreviation only before a number', () => {
+  assert.deepEqual(W.sentences('He said no. Then he left.'), ['He said no.', 'Then he left.']);
+  assert.deepEqual(W.sentences('See No. 5 and fig. 2 here. Done.'), ['See No. 5 and fig. 2 here.', 'Done.']);
+});
+
+test('sentences: an abbreviation at the end of a line or paragraph ends the sentence', () => {
+  assert.deepEqual(W.sentences('We work at Acme Inc.\n\nIt was founded in 1990.'), ['We work at Acme Inc.', 'It was founded in 1990.']);
+  assert.deepEqual(W.sentences('Open until 5 p.m.\nClosed on Sunday.'), ['Open until 5 p.m.', 'Closed on Sunday.']);
+  assert.deepEqual(W.sentences('Ask Dr. Khan first.'), ['Ask Dr. Khan first.']);
+});
+
 test('sentences: Urdu full stop and question mark', () => {
   assert.equal(W.sentences('یہ پہلا جملہ ہے۔ کیا یہ دوسرا ہے؟ ہاں').length, 3);
 });
