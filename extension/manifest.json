@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Page Word Counter",
   "short_name": "Word Counter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Count words, characters, sentences and paragraphs, with reading time, keyword density and readability. Selection or main article. Urdu too.",
   "author": "Muhammad Asim Saleem",
   "homepage_url": "https://github.com/asimcreative/page-word-counter",
