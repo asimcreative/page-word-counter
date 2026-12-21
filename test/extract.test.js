@@ -65,6 +65,20 @@ test('uses the whole page, minus navigation and footers, when nothing stands out
   assert.deepEqual(P.mainContent(win.document, win), { source: 'page', paragraphs: ['Hello there'] });
 });
 
+test('a form that wraps the whole page is content, a form to fill in is not', () => {
+  const win = page(`<form id="aspnetForm">
+    <header>Site name</header><nav><a href="/">Home</a></nav>
+    <div>Opening hours are nine to five.</div>
+    <div>Closed on Sunday.</div>
+    <footer>Copyright</footer>
+  </form>
+  <form><p>Subscribe to our newsletter</p><label>Email</label><input></form>`);
+  assert.deepEqual(P.mainContent(win.document, win), {
+    source: 'page',
+    paragraphs: ['Opening hours are nine to five.', 'Closed on Sunday.']
+  });
+});
+
 test('selection: paragraphs of the selected range', () => {
   const win = page(`<p id="a">Alpha beta.</p><p id="b">Gamma delta.</p><p id="c">Not selected.</p>`);
   const doc = win.document;

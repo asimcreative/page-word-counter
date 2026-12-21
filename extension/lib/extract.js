@@ -17,16 +17,20 @@
   const BLOCK_TAGS = new Set([
     'address', 'article', 'aside', 'blockquote', 'dd', 'details', 'div', 'dl', 'dt', 'figcaption', 'figure', 'footer',
     'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'li', 'main', 'ol', 'p', 'pre', 'section', 'summary', 'table',
-    'tbody', 'thead', 'tfoot', 'tr', 'ul', 'caption'
+    'tbody', 'thead', 'tfoot', 'tr', 'ul', 'caption', 'form'
   ]);
   const CELL_TAGS = new Set(['td', 'th']);
   const SKIP_TAGS = new Set([
     'script', 'style', 'noscript', 'template', 'svg', 'math', 'canvas', 'iframe', 'object', 'embed', 'video', 'audio',
-    'button', 'select', 'option', 'textarea', 'input', 'nav', 'form', 'head', 'title', 'meta', 'link'
+    'button', 'select', 'option', 'textarea', 'input', 'nav', 'head', 'title', 'meta', 'link'
   ]);
   // Page furniture that is not part of the content when counting a whole page or a container.
   const CHROME_SELECTOR =
-    'nav, aside, footer, body > header, [role="navigation"], [role="banner"], [role="contentinfo"], [role="complementary"], [role="search"]';
+    'nav, aside, footer, body > header, body > form > header, [role="navigation"], [role="banner"], [role="contentinfo"], [role="complementary"], [role="search"]';
+
+  // A form holding any of these wraps the whole page (ASP.NET Web Forms does
+  // that), so its text is content and not a form to fill in.
+  const PAGE_PARTS = 'main, article, nav, header, footer, [role="main"], [role="navigation"], [role="banner"], [role="contentinfo"]';
 
   function tagOf(node) {
     return node && node.nodeType === 1 ? String(node.localName || node.nodeName).toLowerCase() : '';
@@ -69,7 +73,8 @@
         }
         if (child.nodeType !== 1) continue;
         const tag = tagOf(child);
-        if (SKIP_TAGS.has(tag) || isHidden(child, win)) continue;
+        if (tag === 'form' ? !child.querySelector(PAGE_PARTS) : SKIP_TAGS.has(tag)) continue;
+        if (isHidden(child, win)) continue;
         if (!keepChrome && child.matches && child.matches(CHROME_SELECTOR)) continue;
         if (tag === 'br') {
           buffer += ' ';
