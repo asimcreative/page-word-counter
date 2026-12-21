@@ -91,7 +91,7 @@ Requires Node.js 22 or newer.
 npm install
 npm test        # unit tests (node:test + jsdom) for statistics, text extraction and the report
 npm run smoke   # loads the extension in Chromium with Playwright and checks the popup against jsdom
-npm run zip     # packs extension/ into dist/page-word-counter-1.0.0.zip
+npm run zip     # packs extension/ into dist/page-word-counter-1.0.1.zip
 npm run icons   # re-renders the PNG icons from assets/icon.svg
 ```
 

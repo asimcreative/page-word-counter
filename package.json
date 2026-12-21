@@ -1,6 +1,6 @@
 {
   "name": "page-word-counter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Chrome, Edge and Brave extension that counts words, characters, sentences and paragraphs, estimates reading and speaking time, keyword density and Flesch reading ease for a selection or the main article. English and Urdu.",
   "keywords": [
