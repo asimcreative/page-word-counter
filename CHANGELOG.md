@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - Reading and speaking times between 1 h 59 min 30 sec and the next full hour showed as "1 h 60 min" (or "2 h 60 min"). Minutes are now rounded before the hours are worked out, so they show as "2 h".
+- Sentences: a paragraph ending with an abbreviation (`Acme Inc.`, `5 p.m.`) was joined to the next paragraph and counted as one sentence, and so was every sentence ending with "no.". A line break now always ends a sentence, and "No." or "fig." is an abbreviation only before a number.
 
 ## [1.0.0] - 2026-12-16
 

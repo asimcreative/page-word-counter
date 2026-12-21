@@ -49,9 +49,12 @@
 
   // Abbreviations that end with a period but rarely end a sentence.
   const ABBREVIATIONS = new Set([
-    'mr', 'mrs', 'ms', 'dr', 'prof', 'sr', 'jr', 'st', 'vs', 'e.g', 'i.e', 'inc', 'ltd', 'co', 'no', 'fig', 'approx', 'dept',
+    'mr', 'mrs', 'ms', 'dr', 'prof', 'sr', 'jr', 'st', 'vs', 'e.g', 'i.e', 'inc', 'ltd', 'co', 'approx', 'dept',
     'est', 'mt', 'u.s', 'u.k', 'a.m', 'p.m', 'jan', 'feb', 'mar', 'apr', 'jun', 'jul', 'aug', 'sep', 'sept', 'oct', 'nov', 'dec'
   ]);
+
+  // Ordinary words that are abbreviations only in front of a number: "No. 5", "fig. 2".
+  const ABBREVIATIONS_BEFORE_NUMBER = new Set(['no', 'nos', 'fig', 'figs', 'vol', 'p', 'pp', 'ch', 'sec']);
 
   // -------------------------------------------------------------------------
   // Counting
@@ -105,11 +108,14 @@
     return { withSpaces: all.length, withoutSpaces: all.filter((g) => !/^\s+$/u.test(g)).length };
   }
 
-  function endsWithAbbreviation(segment) {
-    const m = /(?:^|[\s(])([\p{L}.]+)\.\s*$/u.exec(segment);
+  /** True when `segment` stops at an abbreviation, so `next` continues the sentence. */
+  function endsWithAbbreviation(segment, next) {
+    // A line break ends the sentence, whatever stands before it.
+    const m = /(?:^|[\s(])([\p{L}.]+)\.[^\S\r\n]*$/u.exec(segment);
     if (!m) return false;
     const token = m[1].toLowerCase();
     if (ABBREVIATIONS.has(token)) return true;
+    if (ABBREVIATIONS_BEFORE_NUMBER.has(token) && /^\s*\p{N}/u.test(next)) return true;
     return /^\p{Lu}$/u.test(m[1]); // an initial such as "J."
   }
 
@@ -122,7 +128,7 @@
     const merged = [];
     for (const part of parts) {
       const prev = merged[merged.length - 1];
-      if (prev !== undefined && endsWithAbbreviation(prev)) merged[merged.length - 1] = prev + part;
+      if (prev !== undefined && endsWithAbbreviation(prev, part)) merged[merged.length - 1] = prev + part;
       else merged.push(part);
     }
     return merged.map((s) => s.trim()).filter((s) => /[\p{L}\p{N}]/u.test(s));
